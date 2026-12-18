@@ -34,5 +34,22 @@ int check_cli_arg(int argc, string key)
     {
         if (!isalpha(key[i]))
             return 1;
+
+        // Return with error if the letter is repeated
+        int position = toupper(key[i]) - 'A';
+        if (is_repeated_letter[position]) 
+        {
+            printf("position: %i\n", position);
+            printf("is_repeated: %s\n", is_repeated_letter[position] ? "true" : "false");
+            return 1;
+        }
+        else
+        {
+        // Mark the letter as repeated
+        is_repeated_letter[position] = true;
+        }
+            
     }
+
+    return 0;
 }
