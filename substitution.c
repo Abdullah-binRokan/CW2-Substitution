@@ -22,6 +22,8 @@ int main(int argc, string argv[])
     encrypt_plaintext(text, argv[1]);
 
     // Output the ciphertext
+    printf("ciphertext: %s\n", text);
+    return 0;
 }
 
 // Check CLI arg (it must be 26 alphabetical letters)
@@ -60,15 +62,17 @@ void encrypt_plaintext(string text, string key)
 {
     for (int i = 0, length = strlen(text); i < length; i++)
     {
-        int position = toupper(text[i]) - 'A';
-        if (isupper(text[i]))
+        if (isalpha(text[i]))
         {
-            text[i] = toupper(key[position]);
-        }
-        else
-        {
-            text[i] = tolower(key[position]);
+            int position = toupper(text[i]) - 'A';
+            if (isupper(text[i]))
+            {
+                text[i] = toupper(key[position]);
+            }
+            else
+            {
+                text[i] = tolower(key[position]);
+            }
         }
     }
-    printf("ciphertext: %s\n", text);
 }
