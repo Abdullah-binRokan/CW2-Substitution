@@ -6,6 +6,7 @@
 
 // Declare functions prototype
 int check_cli_arg(int argc, string key);
+void encrypt_plaintext(string text, string key);
 
 int main(int argc, string argv[])
 {
@@ -15,8 +16,10 @@ int main(int argc, string argv[])
         return 1;
 
     // Prompt user for plaintext
+    string text = get_string("plaintext:  ");
 
     // Encrypt the plaintext
+    encrypt_plaintext(text, argv[1]);
 
     // Output the ciphertext
 }
@@ -25,6 +28,7 @@ int main(int argc, string argv[])
 int check_cli_arg(int argc, string key)
 {
     // Return with error if there is no single CLI argument
+    // TODO check if its length is not 26
     if (argc != 2)
         return 1;
 
@@ -39,8 +43,6 @@ int check_cli_arg(int argc, string key)
         int position = toupper(key[i]) - 'A';
         if (is_repeated_letter[position]) 
         {
-            printf("position: %i\n", position);
-            printf("is_repeated: %s\n", is_repeated_letter[position] ? "true" : "false");
             return 1;
         }
         else
@@ -48,8 +50,25 @@ int check_cli_arg(int argc, string key)
         // Mark the letter as repeated
         is_repeated_letter[position] = true;
         }
-            
     }
 
     return 0;
+}
+
+// Encrypt plaintext by substitution using a key of 26 characters
+void encrypt_plaintext(string text, string key)
+{
+    for (int i = 0, length = strlen(text); i < length; i++)
+    {
+        int position = toupper(text[i]) - 'A';
+        if (isupper(text[i]))
+        {
+            text[i] = toupper(key[position]);
+        }
+        else
+        {
+            text[i] = tolower(key[position]);
+        }
+    }
+    printf("ciphertext: %s\n", text);
 }
